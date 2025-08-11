@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rifa Solidaria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="poster">
+    <div class="poster-header">
+      <!-- Texto de la rifa -->
+      <div class="poster-text">
+        <h1>GRAN RIFA</h1>
+        <p class="price">$1.000</p>
+        <p class="date"> Sabado 30 de agosto con la loteria de Boyaca</p>
+      </div>
+
+      <!-- Imagen de la rifa -->
+      <div class="poster-img">
+        <img src="WhatsApp Image 2025-08-10 at 9.01.13 PM.jpeg" alt="Premio de la rifa">
+      </div>
+    </div>
+
+    <!-- Botones de la rifa -->
+    <div class="grid">
+      <script>
+        for (let i = 1; i <= 100; i++) {
+          document.write(`<button class="num-btn" data-num="${i}">${i}</button>`);
+        }
+      </script>
+    </div>
+  </div>
+
+  <script>
+    const excelURL = "https://docs.google.com/spreadsheets/d/1hrkyQcEf-YqCP7cXY-xSShlfYD_nSIVNIhVmOpmyKX0/edit?usp=sharing"; // Cambia este link
+
+    document.querySelectorAll(".num-btn").forEach(btn => {
+      const num = btn.dataset.num;
+
+      if (localStorage.getItem(`btn-${num}`) === "used") {
+        btn.classList.add("used");
+        btn.disabled = true;
+      }
+
+      btn.addEventListener("click", () => {
+        window.open(excelURL, "_blank");
+        btn.classList.add("used");
+        btn.disabled = true;
+        localStorage.setItem(`btn-${num}`, "used");
+      });
+    });
+  </script>
+</body>
+</html>

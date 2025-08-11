@@ -1,0 +1,96 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9f9ff;
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.poster {
+  border: 5px solid #6a5acd; /* Morado */
+  border-radius: 15px;
+  background-color: white;
+  padding: 15px;
+  max-width: 700px;
+  width: 100%;
+}
+
+.poster-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.poster-text {
+  flex: 1;
+  text-align: left;
+}
+
+.poster-text h1 {
+  font-size: 5rem;
+  color: #4b0082; /* Morado oscuro */
+  margin: 0 0 10px;
+}
+
+.poster-text .price {
+  font-size: 4rem;
+  color: #4169e1; /* Azul */
+  margin: 0 0 5px;
+}
+
+.poster-text .date {
+  font-size: 2rem;
+  color: #3c3a45;
+  margin: 0;
+}
+
+.poster-img {
+  max-width: 200px;
+}
+
+.poster-img img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+  gap: 8px;
+}
+
+.num-btn {
+  padding: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  background-color: #add8e6; /* Azul claro */
+  color: #4b0082; /* Morado */
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.num-btn:hover {
+  background-color: #d8bfd8; /* Morado claro */
+}
+
+.num-btn.used {
+  background-color: #b0b0b0; /* Gris */
+  color: white;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .poster-header {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .poster-text {
+    text-align: center;
+  }
+}
